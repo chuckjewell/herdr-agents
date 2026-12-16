@@ -48,9 +48,9 @@ Keep Product separate so a UI packet does not wait behind an engine freeze, and 
 
 Engine and Product leads do not EMAIL each other. Only OverSeer may message **across** workspaces.
 
-We run it as **Hermes**. A **pulse** is a **Hermes agent cron** in that pane. It is not a Herdr CLI command. Ask Hermes to create the cron (interval, which workspaces, what to do). Hermes wakes, looks, maybe EMAILS a lead, and sleeps.
+We run it as **Hermes**. A **pulse** is a **Hermes agent cron** in that pane. It is not a Herdr CLI command. Ask Hermes to create the cron (interval, which workspaces, what to do). Hermes wakes, looks, maybe EMAILS a lead, and sleeps. You can also run OverSeer as an interactive control-room thread in any agent harness driving Herdr commands (Claude Code, Codex, Antigravity, Grok, Cursor, and so on).
 
-OverSeer does not own PRs, does not review, and does not merge. A pulse is not a reason to invent work when the board is quiet.
+OverSeer does not own PRs, does not review, and does not merge. A pulse is not a reason to invent work when the board is quiet. For delegation boundaries (auto-greenlight vs. escalate, optional human-tunable Autopilot bypass, and low-noise reporting), see [`docs/overseer.md`](overseer.md).
 
 **Ask Hermes to create a cron that, on each fire:**
 

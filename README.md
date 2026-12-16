@@ -104,6 +104,7 @@ Not team-onboarding. Exit the old CLI. Start the new one in that shell. Tell the
 | [`examples/run-team-onboarding.md`](examples/run-team-onboarding.md) | Paste this to a strong ATC agent |
 | [`docs/build-a-workspace.md`](docs/build-a-workspace.md) | Layout commands (used by team-onboarding) |
 | [`docs/workspaces.md`](docs/workspaces.md) | Example workgroups: Engine, Product, OverSeer |
+| [`docs/overseer.md`](docs/overseer.md) | OverSeer delegation boundaries, opt-in Autopilot, and low-noise reporting |
 | [`docs/operating-loop.md`](docs/operating-loop.md) | Short packet and harvest notes |
 | [`docs/conductor-loop.md`](docs/conductor-loop.md) | How the loop works and where to change it |
 | [`docs/onboarding.md`](docs/onboarding.md) | Short standup index |
