@@ -10,6 +10,9 @@ You will get: named seats, mail-shaped packets between them, two independent rev
 
 Read [`docs/conductor-loop.md`](docs/conductor-loop.md) to see how that handoff works and where to change it. That file is for humans. Do not load it into agents.
 
+- **New to this workflow?** Start with [`docs/first-run-guide.md`](docs/first-run-guide.md) (5-minute Day-1 checklist for humans and agents).
+- **Using Herdr v1.0.x (`herdr-app` + `hc`)?** See [`docs/herdr-v1-guide.md`](docs/herdr-v1-guide.md) for the exact command translation and v1.0.x setup notes.
+
 Install Herdr’s own skill. Do not replace it with a fork:
 
 ```bash
@@ -109,6 +112,8 @@ Not team-onboarding. Exit the old CLI. Start the new one in that shell. Tell the
 | [`docs/onboarding.md`](docs/onboarding.md) | Short standup index |
 | [`skills/team-onboarding/`](skills/team-onboarding/) | First-time standup (agent skill) |
 | [`docs/herdr-skill-delta.md`](docs/herdr-skill-delta.md) | Why extras live in agent-behavior |
+| [`docs/herdr-v1-guide.md`](docs/herdr-v1-guide.md) | Running this workflow on Herdr v1.0.x (`herdr-app` + `hc`) |
+| [`docs/first-run-guide.md`](docs/first-run-guide.md) | Day-1 starter checklist and common gotchas for humans and agents |
 | [`examples/`](examples/) | Rosters, AGENTS snippet, EMAIL templates |
 | [`skills/conduct/`](skills/conduct/) | EMAIL, one packet per seat, harvest |
 | [`skills/process/`](skills/process/) | Written-law closeout, not a product grade |
