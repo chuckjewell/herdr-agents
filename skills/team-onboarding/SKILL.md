@@ -22,8 +22,8 @@ This walk is **multi-turn**. After each human gate, stop and wait. When they say
 
 | # | Phase | Gate before this phase | Waiting on human |
 |---|---|---|---|
-| 1 | Design (project type, starter roster, extras, loop fit) | — | Comfortable + **ready to build** |
-| 2 | Write skills + roster file + any `conduct`/AGENTS edits | Explicit ready-to-build | Confirm files if you cannot write |
+| 1 | Design (Socratic intake, 1-page `PROJECT_BRIEF.md`, starter roster, extras, loop fit) | - | Locked brief + roster + **ready to build** |
+| 2 | Write `PROJECT_BRIEF.md` + skills + roster + any `conduct`/AGENTS edits | Explicit ready-to-build | Confirm files if you cannot write |
 | 3 | Herdr workspace + named tabs (empty shells) | Phase 2 files in place | — (you do this) |
 | 4 | User starts **lead** CLI | Tabs exist | Start lead agent in lead tab |
 | 5 | Onboard lead (herdr + agent-behavior, EMAIL ACK) | `herdr agent get` lead = live | — (you EMAIL; they ACK) |
@@ -42,11 +42,22 @@ STILL LEFT: phase N+1 … through 7
 
 Do not create Herdr tabs (phase 3) before phase 1 go-ahead and phase 2. Do not onboard a pane that is not live. Product packets only after phase 7.
 
-## 1. Design session (needs vs baselines)
+## 1. Design session (Socratic intake vs baselines)
 
-**Ask first:** what kind of project is this? (web app, API, engine/correctness, mobile, research, mixed, …)
+Before proposing tabs or CLIs, run a focused **Socratic ("grill-me") intake** so the project has unmistakable goals and outcomes - even when the project is simple:
 
-Then **propose a starter team** so they have something to argue with. Do not wait for them to invent seats from a blank page.
+- **Scale depth to the project:** 1-2 quick rounds for a small utility or sandbox; 3-4 deeper rounds for a production or security-sensitive system.
+- **Ask 2-3 sharp questions per turn** (never dump a long form). Recommend a concrete default when a choice is obvious so the human can approve fast.
+- **Cover 6 lenses** (skip anything already answered):
+  1. **Outcome and "done" test:** what problem this solves, and how we will prove it works (user flow, test command, artifact, or live behavior).
+  2. **Users, UX, and taste bar:** who uses it, and whether visual polish matters (needs a design seat / opt-in mockups) or it is purely functional/CLI/backend.
+  3. **Scope and non-goals:** what is explicitly out of scope for v1 so agents do not drift.
+  4. **Risk, security, and blast radius:** sandbox clone, local tool, or exposed/deployable service? Touches ports, auth, secrets, or live deploys?
+  5. **Repo and constraints:** greenfield or existing checkout, reference repos for scouts, hard stack constraints, upstream remote safety.
+  6. **Governance mode (`docs/overseer.md`):** **Supervised** (default) or **Autopilot** (for low-risk/exploratory runs where taste and micro-decisions delegate to independent higher-tier models and the human reviews at the end - requires crisp acceptance criteria up front).
+- **Synthesize a 1-page `PROJECT_BRIEF.md`** in chat (Goal, Done criteria, Non-goals, Risk/security profile, Governance mode) and confirm it with the human before finalizing the roster.
+
+Then **propose a starter team** so they have something to argue with. Do not wait for them to invent seats from a blank page. Spread high-volume read/verify roles (scouts, Process, repro reviews) across available vendor quotas while keeping scarce or high-judgment models for lead, design, and surgical reviews; never put build and independent review on the same vendor.
 
 Keep **our lead** (sequence, packets, lease, guarded merge; cannot self-grade as independent) unless they have a better concept.
 
@@ -83,10 +94,11 @@ Get a yes on **both** the roster **and** any loop edits. Iterate until they are 
 
 In the product checkout (cwd the panes will use):
 
-1. `$HERDR_AGENTS_KIT/scripts/install-skills.sh --repo <product>` if not already linked (conduct, process, agent-behavior, **this skill** — not official herdr).
-2. Paste `examples/AGENTS.snippet.md` into `AGENTS.md` if missing. Codex needs that block.
-3. Save the roster next to it (copy Engine/Product examples and edit).
-4. Process seat also loads `skills/process`. Advice seat does not get merge authority.
+1. Write `PROJECT_BRIEF.md` (the 1-page brief locked in Phase 1: goals, done criteria, non-goals, risk/security profile, and governance mode) so the lead and every seat share the same target outcomes.
+2. `$HERDR_AGENTS_KIT/scripts/install-skills.sh --repo <product>` if not already linked (conduct, process, agent-behavior, **this skill** - not official herdr).
+3. Paste `examples/AGENTS.snippet.md` into `AGENTS.md` if missing. Codex needs that block.
+4. Save the roster next to it (copy Engine/Product examples and edit).
+5. Process seat also loads `skills/process`. Advice seat does not get merge authority.
 
 Do not write a unique SKILL.md per tab unless it is a real extra (e.g. `dev-browser` for UI tester). Seats share official herdr + agent-behavior; product packets use `conduct`. Role comes from the **tab name + roster**. If step 1 agreed loop edits, apply them to `conduct` / AGENTS snippet **now**, before layout.
 
