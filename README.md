@@ -12,6 +12,7 @@ Read [`docs/conductor-loop.md`](docs/conductor-loop.md) to see how that handoff 
 
 - **New to this workflow?** Start with [`docs/first-run-guide.md`](docs/first-run-guide.md) (5-minute Day-1 checklist for humans and agents).
 - **Using Herdr v1.0.x (`herdr-app` + `hc`)?** See [`docs/herdr-v1-guide.md`](docs/herdr-v1-guide.md) for the exact command translation and v1.0.x setup notes.
+- **Want a visual pass board in Herdr?** Check out [123 Dispatch](https://github.com/localgit/123-dispatch) - a Herdr layout and Mission Control panel built to pair with this workflow.
 
 Install Herdr’s own skill. Do not replace it with a fork:
 

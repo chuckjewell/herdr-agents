@@ -57,3 +57,9 @@ Save yourself hours on Day 1 by following these six rules:
 ## 4. Optional role templates (`hc templates`)
 
 Herdr Core (`hc`) supports reusable role templates under `~/.config/herdr-core/templates/*.md` (frontmatter `name`, `description`, `command`, followed by the role system instructions). Keeping one template per role (`lead`, `builder`, `reviewer`, `reviewer-security`, `designer`, `scout`, `process`) lets you spin up consistent seats with a single `hc run --bg --name <role> <template>` command while swapping providers cleanly whenever needed.
+
+---
+
+## 5. Optional visual companion: 123 Dispatch
+
+If you want a high-level visual board of active handoffs, live seats, and completed passes without reading raw EMAIL terminal dumps, see [123 Dispatch](https://github.com/localgit/123-dispatch) (also indexed at [herdr.dev/layouts/localgit/123-dispatch](https://herdr.dev/layouts/localgit/123-dispatch)). It is a Herdr v1.0.x layout and Mission Control panel that pairs directly with this workflow via a lightweight `artifacts/board.json` summary updated by the lead.
