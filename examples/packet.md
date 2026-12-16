@@ -5,7 +5,7 @@ This page is a fill-in template. Occupants load the rule from `skills/conduct`. 
 ```
 FROM: lead — w1:pD
 TO: tools — w1:p3
-SUBJECT: Hostile seal PR1234 at exact head
+SUBJECT: Failure-mode seal PR1234 at exact head
 product_licensed=false
 
 PINS: HEAD=<40 hex> TREE=<40 hex> BASE=<40 hex> PR=1234

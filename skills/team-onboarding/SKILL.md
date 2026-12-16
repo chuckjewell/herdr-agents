@@ -54,13 +54,13 @@ Starter shapes (edit hard):
 
 | Project | Propose |
 |---|---|
-| Default / unknown | Lead, Builder, Review (hostile or semantic), Process |
+| Default / unknown | Lead, Builder, Review (failure-mode or semantic), Process |
 | Web / UI | that set **plus** a UI/browser tester (click, forms, viewports — e.g. a `dev-browser` skill on that seat) |
-| Engine / high-stakes correctness | Engine-like: Lead, Builder(s), Hostile, Semantic/source, Process; Advice optional |
+| Engine / high-stakes correctness | Engine-like: Lead, Builder(s), Failure-mode, Semantic/source, Process; Advice optional |
 | Product app + backend | Product-like: Lead, UI, Fullstack, Review, Process |
 | Tiny / solo+one bot | Lead + Builder only; Process can be the human |
 
-Baselines to steal from (not a clone mandate): `$HERDR_AGENTS_KIT/docs/workspaces.md`, `examples/engine-roster.md`, `examples/product-roster.md`. Catalog: lead, builder, hostile/repro, semantic/source, process, advice, OverSeer.
+Baselines to steal from (not a clone mandate): `$HERDR_AGENTS_KIT/docs/workspaces.md`, `examples/engine-roster.md`, `examples/product-roster.md`. Catalog: lead, builder, failure-mode/repro, semantic/source, process, advice, OverSeer.
 
 **Use-case extra seat:** if a kit skill or a product skill would make the team better (web → UI tester; data → spreadsheet seat; docs → writer), **name it** and say why. That is an extra tab + optional repo skill on that occupant — not a unique fork of herdr/conduct.
 

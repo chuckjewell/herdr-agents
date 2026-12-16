@@ -16,7 +16,7 @@ Copy the **jobs**, not any one campaign’s nicknames.
 | Lead | Sequence, packets, merge | Grade their own code as independent |
 | Builder | One overlapping surface, one PR | Merge, widen the packet |
 | Semantic/source reviewer | Truth vs source | Implement the fix they just graded |
-| Hostile/repro reviewer | Break it, exact pins | Same |
+| Failure-mode/repro reviewer | Break it, exact pins (actionable defects only) | Same |
 | Process | Written law / provenance | A third product grade |
 | Advice | Bound opinion | Execute, merge, own the queue |
 
@@ -68,9 +68,11 @@ Herdr does not clear `done` when you CLI-read. A pulse that lists `finished-unse
 For anything that can land on the default branch:
 
 1. Independent semantic/source review at exact HEAD/BASE.
-2. Independent hostile/repro review (different occupant).
+2. Independent failure-mode/repro review (different occupant; actionable defects only — "No actionable findings" is valid).
 3. Process: pins match, receipts exist, law followed — not “I also like the code.”
 4. Lead: squash `--match-head-commit <exact>` then fast-forward the default branch.
+
+Cap automatic repair loops at 2 rounds (`v3`). Escalate early if a fix forces a refactor outside the bug's blast radius or `v2+` blocks only on synthetic multi-fault P2s.
 
 Code the lead wrote is still builder work. The lead cannot be both independent reviewers.
 
