@@ -8,7 +8,7 @@ This is one worked example, not a required clone. Workspace label: **Engine**. W
 | Builder 1 | `builder1` | cursor | Builder |
 | Builder 2 | `builder2` | cursor | Builder |
 | Builder 3 | `builder3` | cursor | Builder |
-| Tools | `tools` | cursor | Hostile / repro |
+| Tools | `tools` | cursor | Failure-mode / repro |
 | Investigate | `investigate` | cursor | Seals, scouts |
 | Eyes | `eyes` | grok | Discovery (scarce) |
 | Grader | `grader` | grok | Independent semantic/source |

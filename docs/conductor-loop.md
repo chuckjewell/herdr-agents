@@ -33,9 +33,9 @@ lead harvests
   need a fix?  → new packet to the builder (repeat until reviews can pass)
   ready?       → two independent reviews at the exact HEAD
         ↓
-semantic/source ACCEPT  AND  hostile/repro ACCEPT
+semantic/source ACCEPT  AND  failure-mode/repro ACCEPT
         ↓
-  either RED?  → fold-in packet, same HEAD/BASE pins, repeat
+  either RED?  → fold-in packet, same HEAD/BASE pins (max 2 automatic repair rounds; trip circuit breaker at v3)
         ↓
 Process: written-law GREEN_SCOPED (or an exact hold)
         ↓
@@ -58,10 +58,11 @@ The point is to cycle until **both reviews are green**. A builder “looks good�
 ## Two reviews, then Process, then merge
 
 1. **Semantic/source** — is it true against the source? Different occupant than the builder. Exact HEAD and BASE.
-2. **Hostile/repro** — can we break it? Different occupant than (1) and the builder.
-3. If RED: named fold-in, same reviewers at the **new** HEAD. Repeat until both ACCEPT (or a recorded HOLD that names the unblock).
-4. **Process** — did the recorded law happen? Pins match, dual receipts exist, no extra gate. `PROCESS_GREEN_SCOPED` or HOLD.
-5. **Lead merge** — only then. One lease. `--match-head-commit` at the reviewed tip. Workers never merge themselves.
+2. **Failure-mode/repro** — can we break it? Different occupant than (1) and the builder. (We prefer "failure-mode/repro" over "hostile/repro" so review prompts do not trip automated provider cybersecurity filters under ZDR/BAA policies; for changes touching ports, auth, or host hardening, route security review to an independent seat whose provider does not conflict with ZDR.)
+3. **Review rubric:** Reviewers report actionable defects with a triggering condition and concrete consequence in the code—not style preferences or optional refactors. "No actionable findings" is a valid result.
+4. If RED: named fold-in with targeted tests, then re-review at the **new** HEAD. Cap automatic repair loops at **2 repair rounds (`v3`)**—and trip the circuit breaker early if a fix forces an architectural refactor outside the bug's blast radius, or if `v2+` only raises synthetic multi-fault P2 scenarios. When the breaker trips, pause that lane and escalate three options: ship with a recorded known limit, revert to the simpler fix, or authorize one final bounded round.
+5. **Process** — did the recorded law happen? Pins match, dual receipts exist, no extra gate. `PROCESS_GREEN_SCOPED` or HOLD.
+6. **Lead merge** — only then. One lease. `--match-head-commit` at the reviewed tip. Workers never merge themselves.
 
 If you want one reviewer, or CI instead of Process, **edit `conduct` and the AGENTS snippet**. Do not fork the official Herdr skill to encode merge policy.
 

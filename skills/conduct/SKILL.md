@@ -13,7 +13,9 @@ Portable team loop for Herdr (or any visible multi-agent layout). Product-specif
 
 - One WIP per lane; one writer per overlapping surface. One pane per agent. No vendor nested subagents — Herdr cannot see their status; the parent looks ready and new EMAIL can queue on unfinished work.
 - One finalizer (lead) at a time for the default branch.
-- Dual independent review (semantic/source **and** hostile/repro) plus written Process before merge.
+- Dual independent review (semantic/source **and** failure-mode/repro) plus written Process before merge.
+- **Review rubric:** Report actionable defects, not opportunities to improve otherwise-correct code. For each finding, state the triggering condition and concrete consequence, supported by the code. Exclude style preferences, speculative edge cases, optional refactors, and unsupported best-practice objections. Do not repeat resolved or explicitly accepted findings. "No actionable findings" is a valid result.
+- **Repair-loop circuit breaker:** Cap automatic build↔review repair loops at **2 repair rounds** (`v3` review) or the packet's wall-clock cap. Trip early if fixing a finding requires splitting or refactoring an existing mechanism outside the bug's blast radius, or if a `v2+` re-review blocks only on synthetic multi-fault low-severity scenarios rather than P0/P1 defects or normal-use regressions. Run targeted tests on intermediate repair rounds; save the full suite for the final tip. On trip, pause that lane and escalate with three choices: (1) ship and record the remaining low-severity item as a known limit, (2) revert to the simpler fix, or (3) authorize one final bounded round.
 - Runtime `done` is not a receipt. Close a packet only on durable path + sha256 delivered to the requester. `TO:` headers are not delivery.
 - Do not prompt `working` panes. Do not invent work on a quiet poll.
 - A stand-down retires a role. It does not retract artifacts already written; say what was touched.

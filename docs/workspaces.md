@@ -14,7 +14,7 @@ Typical seats ([`examples/engine-roster.md`](../examples/engine-roster.md)):
 |---|---|
 | Lead | Sequence, packets, lease, merge |
 | Builders | One overlapping surface each, bounded PR |
-| Tools | Hostile / repro / tests |
+| Tools | Failure-mode / repro / tests |
 | Investigate | Seals, scouts |
 | Eyes | Discovery (scarce) |
 | Independent grader | Semantic/source review |
@@ -86,7 +86,7 @@ Name **roles**, not model brands:
 
 - one **lead** (sequence + merge)
 - **builders** (WIP=1 per overlapping path)
-- **hostile/repro**
+- **failure-mode/repro**
 - **semantic/source**
 - **process**
 - optional **advice**
