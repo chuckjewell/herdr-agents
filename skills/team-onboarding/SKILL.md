@@ -54,8 +54,8 @@ Before proposing tabs or CLIs, run a focused **Socratic ("grill-me") intake** so
   3. **Scope and non-goals:** what is explicitly out of scope for v1 so agents do not drift.
   4. **Risk, security, and blast radius:** sandbox clone, local tool, or exposed/deployable service? Touches ports, auth, secrets, or live deploys?
   5. **Repo and constraints:** greenfield or existing checkout, reference repos for scouts, hard stack constraints, upstream remote safety.
-  6. **Governance mode (`docs/overseer.md`):** **Supervised** (default) or **Autopilot** (for low-risk/exploratory runs where taste and micro-decisions delegate to independent higher-tier models and the human reviews at the end - requires crisp acceptance criteria up front).
-- **Synthesize a 1-page `PROJECT_BRIEF.md`** in chat (Goal, Done criteria, Non-goals, Risk/security profile, Governance mode) and confirm it with the human before finalizing the roster.
+  6. **Governance mode and Project Archetype (`docs/overseer.md`):** pick a 1-line **Project Archetype** (`Iterative UI / Product`, `Service / Security / Ops`, or `Sandbox / Prototype`) and confirm **Supervised** (default) vs. **Autopilot** (for low-risk/exploratory runs where taste and micro-decisions delegate to independent higher-tier models and the human reviews at the end - requires crisp acceptance criteria up front).
+- **Synthesize a 1-page `PROJECT_BRIEF.md`** in chat (Project Archetype, Goal, Done criteria, Non-goals, Risk/security profile, Governance mode) and confirm it with the human before finalizing the roster.
 
 Then **propose a starter team** so they have something to argue with. Do not wait for them to invent seats from a blank page. Spread high-volume read/verify roles (scouts, Process, repro reviews) across available vendor quotas while keeping scarce or high-judgment models for lead, design, and surgical reviews; never put build and independent review on the same vendor.
 
